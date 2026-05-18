@@ -1,0 +1,8 @@
+C:\Users\apale\source\repos\C#\Compil\Compil\bin\Debug\Compil.exe.config
+C:\Users\apale\source\repos\C#\Compil\Compil\bin\Debug\Compil.exe
+C:\Users\apale\source\repos\C#\Compil\Compil\bin\Debug\Compil.pdb
+C:\Users\apale\source\repos\C#\Compil\Compil\obj\Debug\Compil.csproj.AssemblyReference.cache
+C:\Users\apale\source\repos\C#\Compil\Compil\obj\Debug\Compil.csproj.CoreCompileInputs.cache
+C:\Users\apale\source\repos\C#\Compil\Compil\obj\Debug\Compil.exe
+C:\Users\apale\source\repos\C#\Compil\Compil\obj\Debug\Compil.pdb
+C:\Users\apale\source\repos\C#\Compil\Compil\obj\Debug\Compil.exe.config
