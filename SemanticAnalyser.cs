@@ -1,102 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using static Compil.StructComp;
 
 namespace Compil
 {
-    public enum DataType
-    {
-        Unknown,
-        Integer,
-        Char,
-        Interval
-    }
-    public enum SymbolType
-    {
-        Variable,
-        Constant,
-        Procedure,
-        Function
-    }
-    public class SymInform
-    {
-        private string _name;
-        private DataType _data;
-        private SymbolType _type;
-        private int _minValue;
-        private int _maxValue;
-
-        public SymInform(string name, DataType data, SymbolType type)
-        {
-            Name = name;
-            Data = data;
-            Type = type;
-            MinValue = 0;
-            MaxValue = 0;
-        }
-
-        public string Name
-        {
-            get
-            {
-                return _name;
-            }
-            set
-            {
-                _name = value;
-            }
-        }
-        public DataType Data
-        {
-            get
-            {
-                return _data;
-            }
-            set
-            {
-                _data = value;
-            }
-        }
-        public SymbolType Type
-        {
-            get
-            {
-                return _type;
-            }
-            set
-            {
-                _type = value;
-            }
-        }
-        public int MinValue
-        {
-            get
-            {
-                return _minValue;
-            }
-            set
-            {
-                _minValue = value;
-            }
-        }
-        public int MaxValue
-        {
-            get
-            {
-                return _maxValue;
-            }
-            set
-            {
-                _maxValue = value;
-            }
-        }
-    }
-
     class SemanticAnalyzer
     {
-        private static Dictionary<string, SymInform> _symTab;
-
-        public static Dictionary<string, SymInform> SymTab
+        private static Dictionary<string, SymInformCode> _symTab;
+        public static Dictionary<string, SymInformCode> SymTab
         {
             get
             {
@@ -109,49 +20,46 @@ namespace Compil
         }
         static SemanticAnalyzer()
         {
-            SymTab = new Dictionary<string, SymInform>
+            SymTab = new Dictionary<string, SymInformCode>
             {
-                { "writeln", new SymInform("writeln", 
-                DataType.Unknown, SymbolType.Procedure) },
-                { "readln", new SymInform("readln", 
-                DataType.Unknown, SymbolType.Procedure) },
-                { "write", new SymInform("write", 
-                DataType.Unknown, SymbolType.Procedure) },
-                { "read", new SymInform("read", 
-                DataType.Unknown, SymbolType.Procedure) },
-                { "abs", new SymInform("abs", 
-                DataType.Integer, SymbolType.Function) },
-                { "sqr", new SymInform("sqr", 
-                DataType.Integer, SymbolType.Function) },
-                { "ord", new SymInform("ord", 
-                DataType.Integer, SymbolType.Function) },
-                { "chr", new SymInform("chr", 
-                DataType.Char, SymbolType.Function) }
+                { "writeln", new SymInformCode("writeln", 
+                DataPart.Unknown, SymPart.Procedure) },
+                { "readln", new SymInformCode("readln",
+                DataPart.Unknown, SymPart.Procedure) },
+                { "write", new SymInformCode("write",
+                DataPart.Unknown, SymPart.Procedure) },
+                { "read", new SymInformCode("read",
+                DataPart.Unknown, SymPart.Procedure) },
+                { "abs", new SymInformCode("abs",
+                DataPart.Integer, SymPart.Function) },
+                { "sqr", new SymInformCode("sqr",
+                DataPart.Float, SymPart.Function) },
             };
         }
-
-        public static void DecSymbol(string name, DataType data, SymbolType type, TextPosition pos)
+        
+        public static void DecSym(string name, DataPart data, SymPart type, TextPosition pos)
         {
             string lowerName = name.ToLower();
             if (SymTab.ContainsKey(lowerName))
             {
-                InputOutput.Error(pos, 114);
+                InputOutput.Error(pos, 16);
             }
             else
             {
-                SymTab.Add(lowerName, new SymInform(name, data, type));
+                SymTab.Add(lowerName, new SymInformCode(name, data, type));
             }
         }
 
-        public static SymInform GetSymbol(string name, TextPosition pos)
+        public static SymInformCode GetSym(string name, TextPosition pos)
         {
             string lowName = name.ToLower();
             if (!SymTab.ContainsKey(lowName))
             {
-                InputOutput.Error(pos, 0);
-                return new SymInform(name, DataType.Unknown, SymbolType.Variable);
+                InputOutput.Error(pos, 17);
+                return new SymInformCode(name, DataPart.Unknown, SymPart.Variable);
             }
             return SymTab[lowName];
         }
     }
+
 }
